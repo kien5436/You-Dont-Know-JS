@@ -1,13 +1,13 @@
-# You Don't Know JS: *this* & Object Prototypes
-# Chapter 3: Objects
+# Bạn không hiểu JS: `this` và Nguyên mẫu Đối tượng
+# Chương 3: Đối tượng
 
-In Chapters 1 and 2, we explained how the `this` binding points to various objects depending on the call-site of the function invocation. But what exactly are objects, and why do we need to point to them? We will explore objects in detail in this chapter.
+Trong Chương 1 và 2, chúng ta đã giải thích cách ràng buộc `this` trỏ đến các đối tượng khác nhau tùy thuộc vào nơi gọi của lời gọi hàm. Nhưng chính xác thì đối tượng là gì, và tại sao chúng ta cần trỏ đến chúng? Chúng ta sẽ khám phá đối tượng một cách chi tiết trong chương này.
 
-## Syntax
+## Cú pháp
 
-Objects come in two forms: the declarative (literal) form, and the constructed form.
+Đối tượng có hai dạng: dạng khai báo (nguyên bản) và dạng khởi tạo.
 
-The literal syntax for an object looks like this:
+Cú pháp nguyên bản của một đối tượng trông như thế này:
 
 ```js
 var myObj = {
@@ -16,20 +16,20 @@ var myObj = {
 };
 ```
 
-The constructed form looks like this:
+Dạng khởi tạo trông như thế này:
 
 ```js
 var myObj = new Object();
 myObj.key = value;
 ```
 
-The constructed form and the literal form result in exactly the same sort of object. The only difference really is that you can add one or more key/value pairs to the literal declaration, whereas with constructed-form objects, you must add the properties one-by-one.
+Dạng khởi tạo và dạng nguyên bản cho ra đúng cùng một loại đối tượng. Điểm khác biệt thực sự duy nhất là bạn có thể thêm một hoặc nhiều cặp khoá/giá trị vào khai báo nguyên bản, trong khi với đối tượng dạng khởi tạo, bạn phải thêm từng thuộc tính một.
 
-**Note:** It's extremely uncommon to use the "constructed form" for creating objects as just shown. You would pretty much always want to use the literal syntax form. The same will be true of most of the built-in objects (see below).
+**Lưu ý:** Việc dùng "dạng khởi tạo" để tạo đối tượng như vừa trình bày ở trên là cực kỳ hiếm. Bạn gần như luôn muốn dùng dạng cú pháp nguyên bản. Điều tương tự cũng đúng với hầu hết các đối tượng tích hợp sẵn (xem bên dưới).
 
-## Type
+## Kiểu
 
-Objects are the general building block upon which much of JS is built. They are one of the 6 primary types (called "language types" in the specification) in JS:
+Đối tượng là khối xây dựng chung mà phần lớn JS được xây dựng dựa trên đó. Chúng là một trong 6 kiểu chính (được gọi là "kiểu ngôn ngữ" trong đặc tả) của JS:
 
 * `string`
 * `number`
@@ -38,19 +38,19 @@ Objects are the general building block upon which much of JS is built. They are 
 * `undefined`
 * `object`
 
-Note that the *simple primitives* (`string`, `number`, `boolean`, `null`, and `undefined`) are **not** themselves `objects`. `null` is sometimes referred to as an object type, but this misconception stems from a bug in the language which causes `typeof null` to return the string `"object"` incorrectly (and confusingly). In fact, `null` is its own primitive type.
+Lưu ý rằng các *kiểu nguyên thuỷ đơn giản* (`string`, `number`, `boolean`, `null`, và `undefined`) bản thân chúng **không phải** là `object`. `null` đôi khi được gọi là một kiểu đối tượng, nhưng ngộ nhận này bắt nguồn từ một lỗi của ngôn ngữ khiến `typeof null` trả về chuỗi `"object"` một cách sai lầm (và gây hiểu lầm). Thực tế, `null` là kiểu nguyên thuỷ của chính nó.
 
-**It's a common mis-statement that "everything in JavaScript is an object". This is clearly not true.**
+**Một câu nói sai phổ biến là "mọi thứ trong JavaScript đều là đối tượng". Điều này rõ ràng là không đúng.**
 
-By contrast, there *are* a few special object sub-types, which we can refer to as *complex primitives*.
+Ngược lại, có một vài kiểu con đặc biệt của đối tượng mà ta có thể gọi là *nguyên thuỷ phức hợp*.
 
-`function` is a sub-type of object (technically, a "callable object"). Functions in JS are said to be "first class" in that they are basically just normal objects (with callable behavior semantics bolted on), and so they can be handled like any other plain object.
+`function` là một kiểu con của object (về mặt kỹ thuật, là một "đối tượng có thể gọi được"). Hàm trong JS được cho là "thực thể hạng 1" ở chỗ chúng về cơ bản chỉ là các đối tượng bình thường (được gắn thêm hành vi có thể gọi được), và vì vậy chúng có thể được xử lý như bất kỳ đối tượng thuần túy nào khác.
 
-Arrays are also a form of objects, with extra behavior. The organization of contents in arrays is slightly more structured than for general objects.
+Mảng cũng là một dạng đối tượng, với hành vi bổ sung. Cách tổ chức nội dung trong mảng có cấu trúc hơn một chút so với đối tượng thông thường.
 
-### Built-in Objects
+### Các đối tượng tích hợp sẵn
 
-There are several other object sub-types, usually referred to as built-in objects. For some of them, their names seem to imply they are directly related to their simple primitives counter-parts, but in fact, their relationship is more complicated, which we'll explore shortly.
+Có một số kiểu đối tượng con khác, thường được gọi là các đối tượng tích hợp sẵn. Với một số trong chúng, tên gọi của chúng dường như ám chỉ chúng liên quan trực tiếp đến các dạng nguyên thuỷ đơn giản tương ứng, nhưng thực tế, mối quan hệ của chúng phức tạp hơn, chúng ta sẽ sớm khám phá điều này.
 
 * `String`
 * `Number`
@@ -62,9 +62,9 @@ There are several other object sub-types, usually referred to as built-in object
 * `RegExp`
 * `Error`
 
-These built-ins have the appearance of being actual types, even classes, if you rely on the similarity to other languages such as Java's `String` class.
+Những thứ tích hợp sẵn này mang dáng vẻ như những kiểu thực sự, thậm chí là các lớp, nếu bạn dựa vào sự tương đồng với các ngôn ngữ khác như lớp `String` của Java.
 
-But in JS, these are actually just built-in functions. Each of these built-in functions can be used as a constructor (that is, a function call with the `new` operator -- see Chapter 2), with the result being a newly *constructed* object of the sub-type in question. For instance:
+Nhưng trong JS, chúng thực ra chỉ là các hàm tích hợp sẵn. Mỗi hàm tích hợp sẵn này đều có thể được dùng như một hàm khởi tạo (tức là một lời gọi hàm với toán tử `new` -- xem Chương 2), với kết quả là một đối tượng mới được *khởi tạo* thuộc kiểu con tương ứng. Ví dụ:
 
 ```js
 var strPrimitive = "I am a string";
@@ -75,17 +75,17 @@ var strObject = new String( "I am a string" );
 typeof strObject; 								// "object"
 strObject instanceof String;					// true
 
-// inspect the object sub-type
+// kiểm tra kiểu con của đối tượng
 Object.prototype.toString.call( strObject );	// [object String]
 ```
 
-We'll see in detail in a later chapter exactly how the `Object.prototype.toString...` bit works, but briefly, we can inspect the internal sub-type by borrowing the base default `toString()` method, and you can see it reveals that `strObject` is an object that was in fact created by the `String` constructor.
+Chúng ta sẽ thấy chi tiết trong chương sau về cách thức chính xác đoạn `Object.prototype.toString...` hoạt động, nhưng ngắn gọn thì, chúng ta có thể kiểm tra kiểu con nội tại bằng cách mượn phương thức `toString()` mặc định ở lớp cơ sở, và bạn có thể thấy nó cho thấy `strObject` là một đối tượng thực sự được tạo ra bởi hàm khởi tạo `String`.
 
-The primitive value `"I am a string"` is not an object, it's a primitive literal and immutable value. To perform operations on it, such as checking its length, accessing its individual character contents, etc, a `String` object is required.
+Giá trị nguyên thuỷ `"I am a string"` không phải là một đối tượng, nó là một giá trị nguyên bản nguyên thuỷ và bất biến. Để thực hiện các thao tác trên nó, chẳng hạn như kiểm tra độ dài, truy cập từng ký tự nội dung của nó, v.v, một đối tượng `String` là bắt buộc.
 
-Luckily, the language automatically coerces a `"string"` primitive to a `String` object when necessary, which means you almost never need to explicitly create the Object form. It is **strongly preferred** by the majority of the JS community to use the literal form for a value, where possible, rather than the constructed object form.
+May mắn thay, ngôn ngữ tự động ép kiểu một `"string"` nguyên thuỷ thành một đối tượng `String` khi cần thiết, nghĩa là bạn gần như không bao giờ cần tạo ra dạng Đối tượng một cách tường minh. Cộng đồng JS **khuyến khích mạnh mẽ** dùng dạng nguyên bản cho một giá trị, ở bất cứ đâu có thể, thay vì dạng đối tượng được khởi tạo.
 
-Consider:
+Xét ví dụ:
 
 ```js
 var strPrimitive = "I am a string";
@@ -95,23 +95,23 @@ console.log( strPrimitive.length );			// 13
 console.log( strPrimitive.charAt( 3 ) );	// "m"
 ```
 
-In both cases, we call a property or method on a string primitive, and the engine automatically coerces it to a `String` object, so that the property/method access works.
+Trong cả hai trường hợp, chúng ta gọi một thuộc tính hay phương thức trên một nguyên thuỷ chuỗi, và bộ máy tự động ép kiểu nó thành một đối tượng `String`, để việc truy cập thuộc tính/phương thức hoạt động được.
 
-The same sort of coercion happens between the number literal primitive `42` and the `new Number(42)` object wrapper, when using methods like `42.359.toFixed(2)`. Likewise for `Boolean` objects from `"boolean"` primitives.
+Kiểu ép kiểu tương tự xảy ra giữa số `42` nguyên bản nguyên thuỷ và đối tượng bao bọc `new Number(42)`, khi dùng các phương thức như `42.359.toFixed(2)`. Tương tự với các đối tượng `Boolean` từ các `"boolean"` nguyên thuỷ.
 
-`null` and `undefined` have no object wrapper form, only their primitive values. By contrast, `Date` values can *only* be created with their constructed object form, as they have no literal form counter-part.
+`null` và `undefined` không có dạng bao bọc đối tượng, chỉ có các giá trị nguyên thuỷ của chúng. Ngược lại, các giá trị `Date` *chỉ có thể* được tạo ra với dạng đối tượng được khởi tạo của chúng, vì chúng không có dạng nguyên bản tương ứng.
 
-`Object`s, `Array`s, `Function`s, and `RegExp`s (regular expressions) are all objects regardless of whether the literal or constructed form is used. The constructed form does offer, in some cases, more options in creation than the literal form counterpart. Since objects are created either way, the simpler literal form is almost universally preferred. **Only use the constructed form if you need the extra options.**
+`Object`, `Array`, `Function`, và `RegExp` (biểu thức có khuôn mẫu) đều là đối tượng bất kể dùng dạng nguyên bản hay dạng khởi tạo. Dạng khởi tạo trong một số trường hợp mang lại nhiều tùy chọn hơn trong việc tạo so với dạng nguyên bản tương ứng. Vì đối tượng được tạo ra theo cách nào cũng vậy, dạng nguyên bản đơn giản hơn gần như luôn được ưa chuộng. **Chỉ dùng dạng khởi tạo nếu bạn cần các tùy chọn bổ sung.**
 
-`Error` objects are rarely created explicitly in code, but usually created automatically when exceptions are thrown. They can be created with the constructed form `new Error(..)`, but it's often unnecessary.
+Các đối tượng `Error` hiếm khi được tạo tường minh trong mã, mà thường được tạo tự động khi các ngoại lệ được ném ra. Chúng có thể được tạo với dạng khởi tạo `new Error(..)`, nhưng việc đó thường là không cần thiết.
 
-## Contents
+## Nội dung
 
-As mentioned earlier, the contents of an object consist of values (any type) stored at specifically named *locations*, which we call properties.
+Như đã đề cập trước đó, nội dung của một đối tượng bao gồm các giá trị (thuộc bất kỳ kiểu nào) được lưu trữ tại các *vị trí* được đặt tên cụ thể, mà chúng ta gọi là thuộc tính.
 
-It's important to note that while we say "contents" which implies that these values are *actually* stored inside the object, that's merely an appearance. The engine stores values in implementation-dependent ways, and may very well not store them *in* some object container. What *is* stored in the container are these property names, which act as pointers (technically, *references*) to where the values are stored.
+Điều quan trọng cần lưu ý là trong khi chúng ta nói "nội dung" mang hàm ý rằng các giá trị này *thực sự* được lưu trữ bên trong đối tượng, đó chỉ là vẻ bề ngoài. Bộ máy lưu trữ các giá trị theo những cách phụ thuộc vào cách cài đặt, và rất có thể không lưu trữ chúng *trong* một vật chứa đối tượng nào đó. Thứ *được* lưu trữ trong vật chứa là các tên thuộc tính này, chúng đóng vai trò như các con trỏ (về mặt kỹ thuật là các *tham chiếu*) đến nơi các giá trị được lưu trữ.
 
-Consider:
+Xét ví dụ:
 
 ```js
 var myObject = {
@@ -123,11 +123,11 @@ myObject.a;		// 2
 myObject["a"];	// 2
 ```
 
-To access the value at the *location* `a` in `myObject`, we need to use either the `.` operator or the `[ ]` operator. The `.a` syntax is usually referred to as "property" access, whereas the `["a"]` syntax is usually referred to as "key" access. In reality, they both access the same *location*, and will pull out the same value, `2`, so the terms can be used interchangeably. We will use the most common term, "property access" from here on.
+Để truy cập giá trị tại *vị trí* `a` trong `myObject`, chúng ta cần dùng toán tử `.` hoặc toán tử `[ ]`. Cú pháp `.a` thường được gọi là truy cập "thuộc tính", trong khi cú pháp `["a"]` thường được gọi là truy cập "khoá". Trong thực tế, cả hai đều truy cập cùng một *vị trí*, và sẽ lấy ra cùng một giá trị `2`, vì vậy các thuật ngữ này có thể dùng thay thế cho nhau. Từ đây trở đi chúng ta sẽ dùng thuật ngữ phổ biến nhất, "truy cập thuộc tính".
 
-The main difference between the two syntaxes is that the `.` operator requires an `Identifier` compatible property name after it, whereas the `[".."]` syntax can take basically any UTF-8/unicode compatible string as the name for the property. To reference a property of the name "Super-Fun!", for instance, you would have to use the `["Super-Fun!"]` access syntax, as `Super-Fun!` is not a valid `Identifier` property name.
+Điểm khác biệt chính giữa hai cú pháp là toán tử `.` yêu cầu một tên thuộc tính tương thích với `Identifier` đứng sau nó, trong khi cú pháp `[".."]` về cơ bản có thể nhận bất kỳ chuỗi tương thích UTF-8/unicode nào làm tên cho thuộc tính. Để tham chiếu đến một thuộc tính có tên "Super-Fun!", chẳng hạn, bạn sẽ phải dùng cú pháp truy cập `["Super-Fun!"]`, vì `Super-Fun!` không phải là một tên thuộc tính `Identifier` hợp lệ.
 
-Also, since the `[".."]` syntax uses a string's **value** to specify the location, this means the program can programmatically build up the value of the string, such as:
+Ngoài ra, vì cú pháp `[".."]` dùng **giá trị** của một chuỗi để chỉ định vị trí, điều này có nghĩa là chương trình có thể xây dựng giá trị của chuỗi một cách lập trình, chẳng hạn như:
 
 ```js
 var wantA = true;
@@ -141,12 +141,12 @@ if (wantA) {
 	idx = "a";
 }
 
-// later
+// sau này
 
 console.log( myObject[idx] ); // 2
 ```
 
-In objects, property names are **always** strings. If you use any other value besides a `string` (primitive) as the property, it will first be converted to a string. This even includes numbers, which are commonly used as array indexes, so be careful not to confuse the use of numbers between objects and arrays.
+Trong đối tượng, tên thuộc tính **luôn luôn** là chuỗi. Nếu bạn dùng bất kỳ giá trị nào khác ngoài `string` (nguyên thuỷ) làm thuộc tính, trước tiên nó sẽ được chuyển thành một chuỗi. Điều này thậm chí bao gồm cả số, vốn thường được dùng làm chỉ số mảng, vì vậy hãy cẩn thận đừng nhầm lẫn việc dùng số giữa đối tượng và mảng.
 
 ```js
 var myObject = { };
@@ -160,11 +160,11 @@ myObject["3"];					// "bar"
 myObject["[object Object]"];	// "baz"
 ```
 
-### Computed Property Names
+### Tên thuộc tính được tính toán
 
-The `myObject[..]` property access syntax we just described is useful if you need to use a computed expression value *as* the key name, like `myObject[prefix + name]`. But that's not really helpful when declaring objects using the object-literal syntax.
+Cú pháp truy cập thuộc tính `myObject[..]` mà chúng ta vừa mô tả rất hữu ích nếu bạn cần dùng một giá trị biểu thức được tính toán *làm* tên khoá, như `myObject[prefix + name]`. Nhưng nó không thực sự hữu ích khi khai báo đối tượng bằng cú pháp đối tượng-nguyên bản.
 
-ES6 adds *computed property names*, where you can specify an expression, surrounded by a `[ ]` pair, in the key-name position of an object-literal declaration:
+ES6 bổ sung *tên thuộc tính được tính toán*, nơi bạn có thể chỉ định một biểu thức, được bao trong cặp `[ ]`, ở vị trí tên khoá của một khai báo đối tượng-nguyên bản:
 
 ```js
 var prefix = "foo";
@@ -178,7 +178,7 @@ myObject["foobar"]; // hello
 myObject["foobaz"]; // world
 ```
 
-The most common usage of *computed property names* will probably be for ES6 `Symbol`s, which we will not be covering in detail in this book. In short, they're a new primitive data type which has an opaque unguessable value (technically a `string` value). You will be strongly discouraged from working with the *actual value* of a `Symbol` (which can theoretically be different between different JS engines), so the name of the `Symbol`, like `Symbol.Something` (just a made up name!), will be what you use:
+Cách dùng phổ biến nhất của *tên thuộc tính được tính toán* có lẽ sẽ là cho các `Symbol` của ES6, mà chúng ta sẽ không bàn chi tiết trong cuốn sách này. Nói ngắn gọn, chúng là một kiểu dữ liệu nguyên thuỷ mới có giá trị mờ không thể đoán được (về mặt kỹ thuật là một giá trị `string`). Bạn sẽ được khuyến khích mạnh mẽ không làm việc với *giá trị thực* của một `Symbol` (về mặt lý thuyết có thể khác nhau giữa các bộ máy JS khác nhau), vì vậy tên của `Symbol`, như `Symbol.Something` (chỉ là một tên bịa ra!), sẽ là thứ bạn dùng:
 
 ```js
 var myObject = {
@@ -186,26 +186,26 @@ var myObject = {
 };
 ```
 
-### Property vs. Method
+### Thuộc tính so với Phương thức
 
-Some developers like to make a distinction when talking about a property access on an object, if the value being accessed happens to be a function. Because it's tempting to think of the function as *belonging* to the object, and in other languages, functions which belong to objects (aka, "classes") are referred to as "methods", it's not uncommon to hear, "method access" as opposed to "property access".
+Một số lập trình viên thích tạo ra sự phân biệt khi nói về truy cập thuộc tính trên một đối tượng, nếu giá trị được truy cập tình cờ là một hàm. Vì thật hấp dẫn khi nghĩ hàm đó *thuộc về* đối tượng, và trong các ngôn ngữ khác, các hàm thuộc về đối tượng (hay còn gọi là "lớp") được gọi là "phương thức", không có gì lạ khi nghe đến "truy cập phương thức" thay vì "truy cập thuộc tính".
 
-**The specification makes this same distinction**, interestingly.
+**Đặc tả cũng tạo ra sự phân biệt này**, một cách thú vị.
 
-Technically, functions never "belong" to objects, so saying that a function that just happens to be accessed on an object reference is automatically a "method" seems a bit of a stretch of semantics.
+Về mặt kỹ thuật, các hàm không bao giờ "thuộc về" các đối tượng, vì vậy nói rằng một hàm tình cờ được truy cập trên một tham chiếu đối tượng tự động là một "phương thức" dường như hơi gượng ép về mặt ngữ nghĩa.
 
-It *is* true that some functions have `this` references in them, and that *sometimes* these `this` references refer to the object reference at the call-site. But this usage really does not make that function any more a "method" than any other function, as `this` is dynamically bound at run-time, at the call-site, and thus its relationship to the object is indirect, at best.
+Đúng là một số hàm có tham chiếu `this` trong chúng, và *đôi khi* các tham chiếu `this` này trỏ đến tham chiếu đối tượng tại nơi gọi. Nhưng cách dùng này thực sự không làm cho hàm đó trở thành một "phương thức" hơn bất kỳ hàm nào khác, vì `this` được ràng buộc động tại thời điểm chạy, tại nơi gọi, và do đó mối quan hệ của nó với đối tượng là gián tiếp, ở mức tốt nhất.
 
-Every time you access a property on an object, that is a **property access**, regardless of the type of value you get back. If you *happen* to get a function from that property access, it's not magically a "method" at that point. There's nothing special (outside of possible implicit `this` binding as explained earlier) about a function that comes from a property access.
+Mỗi khi bạn truy cập một thuộc tính trên một đối tượng, đó là một **truy cập thuộc tính**, bất kể kiểu giá trị bạn nhận lại là gì. Nếu bạn *tình cờ* nhận được một hàm từ truy cập thuộc tính đó, nó không tự nhiên trở thành một "phương thức" tại thời điểm đó. Không có gì đặc biệt (ngoài khả năng ràng buộc `this` ngầm như đã giải thích trước đó) về một hàm đến từ một truy cập thuộc tính.
 
-For instance:
+Ví dụ:
 
 ```js
 function foo() {
 	console.log( "foo" );
 }
 
-var someFoo = foo;	// variable reference to `foo`
+var someFoo = foo;	// tham chiếu biến đến `foo`
 
 var myObject = {
 	someFoo: foo
@@ -218,15 +218,15 @@ someFoo;			// function foo(){..}
 myObject.someFoo;	// function foo(){..}
 ```
 
-`someFoo` and `myObject.someFoo` are just two separate references to the same function, and neither implies anything about the function being special or "owned" by any other object. If `foo()` above was defined to have a `this` reference inside it, that `myObject.someFoo` *implicit binding* would be the **only** observable difference between the two references. Neither reference really makes sense to be called a "method".
+`someFoo` và `myObject.someFoo` chỉ là hai tham chiếu riêng biệt đến cùng một hàm, và không hàm nào ngụ ý bất cứ điều gì về việc hàm đó đặc biệt hay được "sở hữu" bởi bất kỳ đối tượng nào khác. Nếu `foo()` ở trên được định nghĩa có một tham chiếu `this` bên trong nó, thì *ràng buộc ngầm* `myObject.someFoo` đó sẽ là điểm khác biệt có thể quan sát được **duy nhất** giữa hai tham chiếu. Không tham chiếu nào thực sự có ý nghĩa khi được gọi là một "phương thức".
 
-**Perhaps one could argue** that a function *becomes a method*, not at definition time, but during run-time just for that invocation, depending on how it's called at its call-site (with an object reference context or not -- see Chapter 2 for more details). Even this interpretation is a bit of a stretch.
+**Có lẽ người ta có thể tranh luận** rằng một hàm *trở thành một phương thức*, không phải tại thời điểm định nghĩa, mà trong thời gian chạy chỉ cho đúng lần gọi đó, tùy thuộc vào cách nó được gọi tại nơi gọi của nó (có hay không có ngữ cảnh tham chiếu đối tượng -- xem Chương 2 để biết chi tiết). Ngay cả cách diễn giải này cũng hơi gượng ép.
 
-The safest conclusion is probably that "function" and "method" are interchangeable in JavaScript.
+Kết luận an toàn nhất có lẽ là "hàm" và "phương thức" có thể thay thế cho nhau trong JavaScript.
 
-**Note:** ES6 adds a `super` reference, which is typically going to be used with `class` (see Appendix A). The way `super` behaves (static binding rather than late binding as `this`) gives further weight to the idea that a function which is `super` bound somewhere is more a "method" than "function". But again, these are just subtle semantic (and mechanical) nuances.
+**Lưu ý:** ES6 bổ sung một tham chiếu `super`, thường sẽ được dùng với `class` (xem Phụ lục A). Cách `super` hoạt động (ràng buộc tĩnh thay vì ràng buộc muộn như `this`) càng củng cố thêm ý tưởng rằng một hàm được ràng buộc `super` ở đâu đó giống là một "phương thức" hơn là "hàm". Nhưng một lần nữa, đây chỉ là những sắc thái ngữ nghĩa (và cơ học) tinh tế.
 
-Even when you declare a function expression as part of the object-literal, that function doesn't magically *belong* more to the object -- still just multiple references to the same function object:
+Ngay cả khi bạn khai báo một biểu thức hàm như một phần của đối tượng-nguyên bản, hàm đó cũng không tự nhiên *thuộc về* đối tượng hơn -- vẫn chỉ là nhiều tham chiếu đến cùng một đối tượng hàm:
 
 ```js
 var myObject = {
@@ -242,11 +242,11 @@ someFoo;		// function foo(){..}
 myObject.foo;	// function foo(){..}
 ```
 
-**Note:** In Chapter 6, we will cover an ES6 short-hand for that `foo: function foo(){ .. }` declaration syntax in our object-literal.
+**Lưu ý:** Trong Chương 6, chúng ta sẽ bàn về cách viết tắt trong ES6 cho khai báo `foo: function foo(){ .. }` đó trong đối tượng-nguyên bản của chúng ta.
 
-### Arrays
+### Mảng
 
-Arrays also use the `[ ]` access form, but as mentioned above, they have slightly more structured organization for how and where values are stored (though still no restriction on what *type* of values are stored). Arrays assume *numeric indexing*, which means that values are stored in locations, usually called *indices*, at non-negative integers, such as `0` and `42`.
+Mảng cũng dùng dạng truy cập `[ ]`, nhưng như đã đề cập ở trên, chúng có cách tổ chức việc lưu trữ giá trị và vị trí có cấu trúc hơn một chút (dù vẫn không có giới hạn nào về *kiểu* giá trị được lưu trữ). Mảng giả định *đánh chỉ số bằng số*, nghĩa là các giá trị được lưu trữ ở các vị trí, thường được gọi là *chỉ số*, tại các số nguyên không âm, chẳng hạn như `0` và `42`.
 
 ```js
 var myArray = [ "foo", 42, "bar" ];
@@ -258,7 +258,7 @@ myArray[0];			// "foo"
 myArray[2];			// "bar"
 ```
 
-Arrays *are* objects, so even though each index is a positive integer, you can *also* add properties onto the array:
+Mảng *là* đối tượng, vì vậy dù mỗi chỉ số là một số nguyên dương, bạn *cũng có thể* thêm các thuộc tính lên mảng:
 
 ```js
 var myArray = [ "foo", 42, "bar" ];
@@ -270,11 +270,11 @@ myArray.length;	// 3
 myArray.baz;	// "baz"
 ```
 
-Notice that adding named properties (regardless of `.` or `[ ]` operator syntax) does not change the reported `length` of the array.
+Lưu ý rằng việc thêm các thuộc tính có tên (bất kể cú pháp toán tử `.` hay `[ ]`) không làm thay đổi `length` được báo cáo của mảng.
 
-You *could* use an array as a plain key/value object, and never add any numeric indices, but this is a bad idea because arrays have behavior and optimizations specific to their intended use, and likewise with plain objects. Use objects to store key/value pairs, and arrays to store values at numeric indices.
+Bạn *có thể* dùng một mảng như một đối tượng khoá/giá trị thuần túy và không bao giờ thêm bất kỳ chỉ số số nào, nhưng đây là một ý tưởng tồi vì mảng có các hành vi và tối ưu hóa đặc thù cho mục đích sử dụng dự định của chúng, và tương tự với đối tượng thuần túy. Hãy dùng đối tượng để lưu các cặp khoá/giá trị và dùng mảng để lưu các giá trị tại các chỉ số số.
 
-**Be careful:** If you try to add a property to an array, but the property name *looks* like a number, it will end up instead as a numeric index (thus modifying the array contents):
+**Hãy cẩn thận:** Nếu bạn cố thêm một thuộc tính vào một mảng, nhưng tên thuộc tính *trông giống* một số, nó sẽ trở thành một chỉ số số (do đó làm thay đổi nội dung mảng):
 
 ```js
 var myArray = [ "foo", 42, "bar" ];
@@ -286,11 +286,11 @@ myArray.length;	// 4
 myArray[3];		// "baz"
 ```
 
-### Duplicating Objects
+### Nhân bản Đối tượng
 
-One of the most commonly requested features when developers newly take up the JavaScript language is how to duplicate an object. It would seem like there should just be a built-in `copy()` method, right? It turns out that it's a little more complicated than that, because it's not fully clear what, by default, should be the algorithm for the duplication.
+Một trong những tính năng được yêu cầu phổ biến nhất khi các lập trình viên mới tiếp cận ngôn ngữ JavaScript là làm sao để nhân bản một đối tượng. Có vẻ như nên có một phương thức `copy()` tích hợp sẵn, đúng không? Hóa ra nó phức tạp hơn một chút, vì thuật toán mặc định cho việc nhân bản nên là gì không hoàn toàn rõ ràng.
 
-For example, consider this object:
+Ví dụ, xét đối tượng này:
 
 ```js
 function anotherFunction() { /*..*/ }
@@ -303,33 +303,33 @@ var anotherArray = [];
 
 var myObject = {
 	a: 2,
-	b: anotherObject,	// reference, not a copy!
-	c: anotherArray,	// another reference!
+	b: anotherObject,	// tham chiếu, không phải bản sao!
+	c: anotherArray,	// một tham chiếu khác!
 	d: anotherFunction
 };
 
 anotherArray.push( anotherObject, myObject );
 ```
 
-What exactly should be the representation of a *copy* of `myObject`?
+Chính xác thì cái gì nên là biểu diễn của một *bản sao* của `myObject`?
 
-Firstly, we should answer if it should be a *shallow* or *deep* copy. A *shallow copy* would end up with `a` on the new object as a copy of the value `2`, but `b`, `c`, and `d` properties as just references to the same places as the references in the original object. A *deep copy* would duplicate not only `myObject`, but `anotherObject` and `anotherArray`. But then we have issues that `anotherArray` has references to `anotherObject` and `myObject` in it, so *those* should also be duplicated rather than reference-preserved. Now we have an infinite circular duplication problem because of the circular reference.
+Trước hết, chúng ta nên trả lời liệu nó nên là bản sao *nông* hay *sâu*. Một bản sao *nông* sẽ cho ra `a` trên đối tượng mới là bản sao của giá trị `2`, nhưng các thuộc tính `b`, `c`, và `d` chỉ là các tham chiếu đến cùng những nơi như các tham chiếu trong đối tượng gốc. Một bản sao *sâu* sẽ nhân bản không chỉ `myObject`, mà cả `anotherObject` và `anotherArray`. Nhưng sau đó chúng ta gặp vấn đề là `anotherArray` có các tham chiếu đến `anotherObject` và `myObject` trong nó, vì vậy *chúng* cũng nên được nhân bản thay vì giữ lại tham chiếu. Giờ chúng ta có một vấn đề nhân bản vòng tròn vô hạn vì tham chiếu vòng tròn.
 
-Should we detect a circular reference and just break the circular traversal (leaving the deep element not fully duplicated)? Should we error out completely? Something in between?
+Chúng ta có nên phát hiện tham chiếu vòng tròn và chỉ ngắt quá trình duyệt vòng tròn (để phần tử sâu không được nhân bản đầy đủ)? Chúng ta có nên báo lỗi hoàn toàn? Hay một cái gì đó ở giữa?
 
-Moreover, it's not really clear what "duplicating" a function would mean? There are some hacks like pulling out the `toString()` serialization of a function's source code (which varies across implementations and is not even reliable in all engines depending on the type of function being inspected).
+Hơn nữa, không thực sự rõ "nhân bản" một hàm nghĩa là gì? Có một số mẹo như lấy ra chuỗi `toString()` của mã nguồn của một hàm (vốn khác nhau giữa các cách cài đặt và thậm chí không đáng tin cậy trong mọi bộ máy tùy thuộc vào kiểu hàm được kiểm tra).
 
-So how do we resolve all these tricky questions? Various JS frameworks have each picked their own interpretations and made their own decisions. But which of these (if any) should JS adopt as *the* standard? For a long time, there was no clear answer.
+Vậy làm thế nào để giải quyết tất cả những câu hỏi hóc búa này? Các bộ khung JS khác nhau đã chọn cách diễn giải riêng và đưa ra quyết định riêng. Nhưng cái nào trong số đó (nếu có) nên được JS chọn làm tiêu chuẩn *duy nhất*? Trong một thời gian dài, không có câu trả lời rõ ràng.
 
-One subset solution is that objects which are JSON-safe (that is, can be serialized to a JSON string and then re-parsed to an object with the same structure and values) can easily be *duplicated* with:
+Một tập con của giải pháp là các đối tượng an toàn JSON (tức là, có thể được tuần tự hóa thành một chuỗi JSON rồi phân tích lại thành một đối tượng có cùng cấu trúc và giá trị) có thể dễ dàng được *nhân bản* với:
 
 ```js
 var newObj = JSON.parse( JSON.stringify( someObj ) );
 ```
 
-Of course, that requires you to ensure your object is JSON safe. For some situations, that's trivial. For others, it's insufficient.
+Tất nhiên, điều đó đòi hỏi bạn phải đảm bảo đối tượng của mình an toàn JSON. Với một số tình huống, điều đó là bình thường. Với những tình huống khác, thế là chưa đủ.
 
-At the same time, a shallow copy is fairly understandable and has far less issues, so ES6 has now defined `Object.assign(..)` for this task. `Object.assign(..)` takes a *target* object as its first parameter, and one or more *source* objects as its subsequent parameters. It iterates over all the *enumerable* (see below), *owned keys* (**immediately present**) on the *source* object(s) and copies them (via `=` assignment only) to *target*. It also, helpfully, returns *target*, as you can see below:
+Đồng thời, một bản sao nông khá dễ hiểu và có ít vấn đề hơn nhiều, vì vậy ES6 giờ đây đã định nghĩa `Object.assign(..)` cho tác vụ này. `Object.assign(..)` nhận một đối tượng *đích* làm tham số đầu tiên, và một hoặc nhiều đối tượng *nguồn* làm các tham số tiếp theo. Nó lặp qua tất cả các *khoá có thể liệt kê* (xem bên dưới), *được sở hữu* (**hiện diện trực tiếp**) trên đối tượng *nguồn* và sao chép chúng (chỉ bằng phép gán `=`) sang *đích*. Nó cũng, một cách hữu ích, trả về *đích*, như bạn có thể thấy bên dưới:
 
 ```js
 var newObj = Object.assign( {}, myObject );
@@ -340,15 +340,15 @@ newObj.c === anotherArray;		// true
 newObj.d === anotherFunction;	// true
 ```
 
-**Note:** In the next section, we describe "property descriptors" (property characteristics) and show the use of `Object.defineProperty(..)`. The duplication that occurs for `Object.assign(..)` however is purely `=` style assignment, so any special characteristics of a property (like `writable`) on a source object **are not preserved** on the target object.
+**Lưu ý:** Trong phần tiếp theo, chúng ta mô tả "bộ mô tả thuộc tính" (đặc tính thuộc tính) và trình bày cách dùng `Object.defineProperty(..)`. Việc nhân bản xảy ra đối với `Object.assign(..)` tuy nhiên hoàn toàn là phép gán kiểu `=`, vì vậy bất kỳ đặc tính đặc biệt nào của một thuộc tính (như `writable`) trên một đối tượng nguồn **đều không được giữ lại** trên đối tượng đích.
 
-### Property Descriptors
+### Bộ mô tả thuộc tính
 
-Prior to ES5, the JavaScript language gave no direct way for your code to inspect or draw any distinction between the characteristics of properties, such as whether the property was read-only or not.
+Trước ES5, ngôn ngữ JavaScript không cho mã của bạn cách trực tiếp nào để kiểm tra hay tạo ra bất kỳ sự phân biệt nào giữa các đặc tính của thuộc tính, chẳng hạn như liệu thuộc tính có phải là chỉ đọc hay không.
 
-But as of ES5, all properties are described in terms of a **property descriptor**.
+Nhưng kể từ ES5, mọi thuộc tính đều được mô tả dưới dạng một **bộ mô tả thuộc tính**.
 
-Consider this code:
+Xét đoạn mã này:
 
 ```js
 var myObject = {
@@ -364,11 +364,11 @@ Object.getOwnPropertyDescriptor( myObject, "a" );
 // }
 ```
 
-As you can see, the property descriptor (called a "data descriptor" since it's only for holding a data value) for our normal object property `a` is much more than just its `value` of `2`. It includes 3 other characteristics: `writable`, `enumerable`, and `configurable`.
+Như bạn có thể thấy, bộ mô tả thuộc tính (được gọi là "bộ mô tả dữ liệu" vì nó chỉ dùng để giữ một giá trị dữ liệu) cho thuộc tính đối tượng bình thường `a` của chúng ta nhiều hơn là `value` `2` của nó. Nó bao gồm 3 đặc tính khác: `writable`, `enumerable`, và `configurable`.
 
-While we can see what the default values for the property descriptor characteristics are when we create a normal property, we can use `Object.defineProperty(..)` to add a new property, or modify an existing one (if it's `configurable`!), with the desired characteristics.
+Trong khi chúng ta có thể thấy các giá trị mặc định cho các đặc tính của bộ mô tả thuộc tính khi tạo một thuộc tính bình thường, chúng ta có thể dùng `Object.defineProperty(..)` để thêm một thuộc tính mới, hay sửa đổi một thuộc tính đã có (nếu nó `configurable`!), với các đặc tính mong muốn.
 
-For example:
+Ví dụ:
 
 ```js
 var myObject = {};
@@ -383,20 +383,20 @@ Object.defineProperty( myObject, "a", {
 myObject.a; // 2
 ```
 
-Using `defineProperty(..)`, we added the plain, normal `a` property to `myObject` in a manually explicit way. However, you generally wouldn't use this manual approach unless you wanted to modify one of the descriptor characteristics from its normal behavior.
+Dùng `defineProperty(..)`, chúng ta đã thêm thuộc tính `a` bình thường, đơn giản vào `myObject` theo cách thủ công tường minh. Tuy nhiên, bạn thường sẽ không dùng cách thủ công này trừ khi muốn sửa đổi một trong các đặc tính của bộ mô tả khỏi hành vi bình thường của nó.
 
-#### Writable
+#### Ghi được
 
-The ability for you to change the value of a property is controlled by `writable`.
+Khả năng thay đổi giá trị của một thuộc tính được kiểm soát bởi `writable`.
 
-Consider:
+Xét ví dụ:
 
 ```js
 var myObject = {};
 
 Object.defineProperty( myObject, "a", {
 	value: 2,
-	writable: false, // not writable!
+	writable: false, // không ghi được!
 	configurable: true,
 	enumerable: true
 } );
@@ -406,7 +406,7 @@ myObject.a = 3;
 myObject.a; // 2
 ```
 
-As you can see, our modification of the `value` silently failed. If we try in `strict mode`, we get an error:
+Như bạn có thể thấy, việc sửa đổi `value` của chúng ta đã thất bại trong im lặng. Nếu chúng ta thử trong `strict mode`, chúng ta nhận được một lỗi:
 
 ```js
 "use strict";
@@ -415,7 +415,7 @@ var myObject = {};
 
 Object.defineProperty( myObject, "a", {
 	value: 2,
-	writable: false, // not writable!
+	writable: false, // không ghi được!
 	configurable: true,
 	enumerable: true
 } );
@@ -423,13 +423,13 @@ Object.defineProperty( myObject, "a", {
 myObject.a = 3; // TypeError
 ```
 
-The `TypeError` tells us we cannot change a non-writable property.
+`TypeError` cho chúng ta biết chúng ta không thể thay đổi một thuộc tính không ghi được.
 
-**Note:** We will discuss getters/setters shortly, but briefly, you can observe that `writable:false` means a value cannot be changed, which is somewhat equivalent to if you defined a no-op setter. Actually, your no-op setter would need to throw a `TypeError` when called, to be truly conformant to `writable:false`.
+**Lưu ý:** Chúng ta sẽ sớm thảo luận về getter/setter, nhưng ngắn gọn thì, bạn có thể quan sát rằng `writable:false` nghĩa là một giá trị không thể thay đổi được, điều này hơi tương đương với việc bạn định nghĩa một setter rỗng. Thực ra, setter rỗng của bạn sẽ cần ném ra một `TypeError` khi được gọi, để thực sự tuân thủ `writable:false`.
 
-#### Configurable
+#### Cấu hình được
 
-As long as a property is currently configurable, we can modify its descriptor definition, using the same `defineProperty(..)` utility.
+Miễn là một thuộc tính hiện đang cấu hình được, chúng ta có thể sửa đổi định nghĩa bộ mô tả của nó, dùng cùng tiện ích `defineProperty(..)`.
 
 ```js
 var myObject = {
@@ -442,7 +442,7 @@ myObject.a;					// 3
 Object.defineProperty( myObject, "a", {
 	value: 4,
 	writable: true,
-	configurable: false,	// not configurable!
+	configurable: false,	// không cấu hình được!
 	enumerable: true
 } );
 
@@ -458,11 +458,11 @@ Object.defineProperty( myObject, "a", {
 } ); // TypeError
 ```
 
-The final `defineProperty(..)` call results in a TypeError, regardless of `strict mode`, if you attempt to change the descriptor definition of a non-configurable property. Be careful: as you can see, changing `configurable` to `false` is a **one-way action, and cannot be undone!**
+Lời gọi `defineProperty(..)` cuối cùng cho ra một TypeError, bất kể `strict mode` hay không, nếu bạn cố thay đổi định nghĩa bộ mô tả của một thuộc tính không cấu hình được. Hãy cẩn thận: như bạn có thể thấy, việc đổi `configurable` thành `false` là **hành động một chiều và không thể hoàn tác!**
 
-**Note:** There's a nuanced exception to be aware of: even if the property is already `configurable:false`, `writable` can always be changed from `true` to `false` without error, but not back to `true` if already `false`.
+**Lưu ý:** Có một ngoại lệ tinh tế cần lưu ý: ngay cả khi thuộc tính đã là `configurable:false`, `writable` luôn có thể được đổi từ `true` thành `false` mà không báo lỗi, nhưng không thể đổi ngược lại thành `true` nếu nó đã là `false`.
 
-Another thing `configurable:false` prevents is the ability to use the `delete` operator to remove an existing property.
+Một điều khác mà `configurable:false` ngăn cản là khả năng dùng toán tử `delete` để gỡ bỏ một thuộc tính đã có.
 
 ```js
 var myObject = {
@@ -485,25 +485,25 @@ delete myObject.a;
 myObject.a;				// 2
 ```
 
-As you can see, the last `delete` call failed (silently) because we made the `a` property non-configurable.
+Như bạn có thể thấy, lời gọi `delete` cuối cùng đã thất bại (trong im lặng) vì chúng ta đã làm cho thuộc tính `a` không thể cấu hình.
 
-`delete` is only used to remove object properties (which can be removed) directly from the object in question. If an object property is the last remaining *reference* to some object/function, and you `delete` it, that removes the reference and now that unreferenced object/function can be garbage collected. But, it is **not** proper to think of `delete` as a tool to free up allocated memory as it does in other languages (like C/C++). `delete` is just an object property removal operation -- nothing more.
+`delete` chỉ được dùng để gỡ bỏ các thuộc tính đối tượng (vốn có thể gỡ được) trực tiếp khỏi đối tượng đang xét. Nếu một thuộc tính đối tượng là *tham chiếu* cuối cùng còn lại đến một đối tượng/hàm nào đó, và bạn `delete` nó, điều đó gỡ bỏ tham chiếu và giờ đối tượng/hàm không còn được tham chiếu đó có thể được thu gom rác. Nhưng, **không** đúng khi nghĩ về `delete` như một công cụ để giải phóng bộ nhớ đã cấp phát như trong các ngôn ngữ khác (như C/C++). `delete` chỉ là một thao tác gỡ bỏ thuộc tính đối tượng -- không hơn không kém.
 
-#### Enumerable
+#### Liệt kê được
 
-The final descriptor characteristic we will mention here (there are two others, which we deal with shortly when we discuss getter/setters) is `enumerable`.
+Đặc tính bộ mô tả cuối cùng chúng ta sẽ đề cập ở đây (còn hai cái khác, chúng ta sẽ xử lý ngay sau khi bàn về getter/setter) là `enumerable`.
 
-The name probably makes it obvious, but this characteristic controls if a property will show up in certain object-property enumerations, such as the `for..in` loop. Set to `false` to keep it from showing up in such enumerations, even though it's still completely accessible. Set to `true` to keep it present.
+Cái tên có lẽ đã làm nó hiển nhiên, nhưng đặc tính này kiểm soát liệu một thuộc tính có xuất hiện trong một số phép liệt kê thuộc tính đối tượng nhất định hay không, chẳng hạn như vòng lặp `for..in`. Đặt thành `false` để giữ nó không xuất hiện trong các phép liệt kê như vậy, dù nó vẫn hoàn toàn có thể truy cập được. Đặt thành `true` để giữ nó hiện diện.
 
-All normal user-defined properties are defaulted to `enumerable`, as this is most commonly what you want. But if you have a special property you want to hide from enumeration, set it to `enumerable:false`.
+Mọi thuộc tính bình thường do người dùng định nghĩa đều mặc định là `enumerable`, vì đây thường là điều bạn muốn nhất. Nhưng nếu bạn có một thuộc tính đặc biệt muốn giấu khỏi phép liệt kê, hãy đặt nó thành `enumerable:false`.
 
-We'll demonstrate enumerability in much more detail shortly, so keep a mental bookmark on this topic.
+Chúng ta sẽ minh họa tính liệt kê chi tiết hơn nhiều ngay sau đây, vì vậy hãy ghi nhớ chủ đề này trong đầu.
 
-### Immutability
+### Tính bất biến
 
-It is sometimes desired to make properties or objects that cannot be changed (either by accident or intentionally). ES5 adds support for handling that in a variety of different nuanced ways.
+Đôi khi người ta mong muốn tạo ra các thuộc tính hay đối tượng không thể thay đổi được (dù do vô tình hay cố ý). ES5 bổ sung hỗ trợ xử lý việc đó theo nhiều cách tinh tế khác nhau.
 
-It's important to note that **all** of these approaches create shallow immutability. That is, they affect only the object and its direct property characteristics. If an object has a reference to another object (array, object, function, etc), the *contents* of that object are not affected, and remain mutable.
+Điều quan trọng cần lưu ý là **tất cả** các cách tiếp cận này đều tạo ra tính bất biến nông. Tức là, chúng chỉ ảnh hưởng đến đối tượng và các đặc tính thuộc tính trực tiếp của nó. Nếu một đối tượng có tham chiếu đến một đối tượng khác (mảng, đối tượng, hàm, v.v), *nội dung* của đối tượng đó không bị ảnh hưởng và vẫn có thể thay đổi được.
 
 ```js
 myImmutableObject.foo; // [1,2,3]
@@ -511,13 +511,13 @@ myImmutableObject.foo.push( 4 );
 myImmutableObject.foo; // [1,2,3,4]
 ```
 
-We assume in this snippet that `myImmutableObject` is already created and protected as immutable. But, to also protect the contents of `myImmutableObject.foo` (which is its own object -- array), you would also need to make `foo` immutable, using one or more of the following functionalities.
+Chúng ta giả định trong đoạn mã này rằng `myImmutableObject` đã được tạo và bảo vệ như bất biến. Nhưng, để cũng bảo vệ nội dung của `myImmutableObject.foo` (vốn là đối tượng của chính nó -- mảng), bạn cũng cần làm cho `foo` bất biến, dùng một hoặc nhiều chức năng sau đây.
 
-**Note:** It is not terribly common to create deeply entrenched immutable objects in JS programs. Special cases can certainly call for it, but as a general design pattern, if you find yourself wanting to *seal* or *freeze* all your objects, you may want to take a step back and reconsider your program design to be more robust to potential changes in objects' values.
+**Lưu ý:** Việc tạo ra các đối tượng bất biến ăn sâu một cách triệt để trong các chương trình JS là không quá phổ biến. Một số trường hợp đặc biệt chắc chắn có thể cần đến nó, nhưng như một mô hình thiết kế chung, nếu bạn thấy mình muốn *niêm phong* hay *đóng băng* mọi đối tượng của mình, bạn có thể muốn lùi lại một bước và xem xét lại thiết kế chương trình của mình để trở nên vững chắc hơn trước những thay đổi tiềm tàng trong giá trị của các đối tượng.
 
-#### Object Constant
+#### Hằng số đối tượng
 
-By combining `writable:false` and `configurable:false`, you can essentially create a *constant* (cannot be changed, redefined or deleted) as an object property, like:
+Bằng cách kết hợp `writable:false` và `configurable:false`, về cơ bản bạn có thể tạo ra một *hằng số* (không thể thay đổi, định nghĩa lại hay xóa) như một thuộc tính đối tượng, như:
 
 ```js
 var myObject = {};
@@ -529,9 +529,9 @@ Object.defineProperty( myObject, "FAVORITE_NUMBER", {
 } );
 ```
 
-#### Prevent Extensions
+#### Ngăn mở rộng
 
-If you want to prevent an object from having new properties added to it, but otherwise leave the rest of the object's properties alone, call `Object.preventExtensions(..)`:
+Nếu bạn muốn ngăn một đối tượng có thêm thuộc tính mới vào nó, nhưng lại giữ nguyên phần còn lại của các thuộc tính của đối tượng, hãy gọi `Object.preventExtensions(..)`:
 
 ```js
 var myObject = {
@@ -544,28 +544,28 @@ myObject.b = 3;
 myObject.b; // undefined
 ```
 
-In `non-strict mode`, the creation of `b` fails silently. In `strict mode`, it throws a `TypeError`.
+Trong `non-strict mode`, việc tạo `b` thất bại trong im lặng. Trong `strict mode`, nó ném ra một `TypeError`.
 
-#### Seal
+#### Niêm phong
 
-`Object.seal(..)` creates a "sealed" object, which means it takes an existing object and essentially calls `Object.preventExtensions(..)` on it, but also marks all its existing properties as `configurable:false`.
+`Object.seal(..)` tạo ra một đối tượng "đã niêm phong", nghĩa là nó lấy một đối tượng đã có và về cơ bản gọi `Object.preventExtensions(..)` trên nó, nhưng cũng đánh dấu mọi thuộc tính hiện có của nó là `configurable:false`.
 
-So, not only can you not add any more properties, but you also cannot reconfigure or delete any existing properties (though you *can* still modify their values).
+Vì vậy, bạn không chỉ không thể thêm bất kỳ thuộc tính nào nữa, mà cũng không thể cấu hình lại hay xóa bất kỳ thuộc tính hiện có nào (dù bạn *vẫn có thể* sửa đổi giá trị của chúng).
 
-#### Freeze
+#### Đóng băng
 
-`Object.freeze(..)` creates a frozen object, which means it takes an existing object and essentially calls `Object.seal(..)` on it, but it also marks all "data accessor" properties as `writable:false`, so that their values cannot be changed.
+`Object.freeze(..)` tạo ra một đối tượng bị đóng băng, nghĩa là nó lấy một đối tượng đã có và về cơ bản gọi `Object.seal(..)` trên nó, nhưng nó cũng đánh dấu mọi thuộc tính "truy cập dữ liệu" là `writable:false`, để giá trị của chúng không thể thay đổi được.
 
-This approach is the highest level of immutability that you can attain for an object itself, as it prevents any changes to the object or to any of its direct properties (though, as mentioned above, the contents of any referenced other objects are unaffected).
+Cách tiếp cận này là mức cao nhất của tính bất biến mà bạn có thể đạt được cho bản thân một đối tượng, vì nó ngăn mọi thay đổi đối với đối tượng hay bất kỳ thuộc tính trực tiếp nào của nó (dù như đã đề cập ở trên, nội dung của bất kỳ đối tượng khác nào được tham chiếu đều không bị ảnh hưởng).
 
-You could "deep freeze" an object by calling `Object.freeze(..)` on the object, and then recursively iterating over all objects it references (which would have been unaffected thus far), and calling `Object.freeze(..)` on them as well. Be careful, though, as that could affect other (shared) objects you're not intending to affect.
+Bạn có thể "đóng băng sâu" một đối tượng bằng cách gọi `Object.freeze(..)` trên đối tượng, rồi duyệt đệ quy qua mọi đối tượng mà nó tham chiếu (vốn chưa bị ảnh hưởng cho đến nay), và gọi `Object.freeze(..)` trên chúng nữa. Tuy nhiên hãy cẩn thận, vì điều đó có thể ảnh hưởng đến các đối tượng (được chia sẻ) khác mà bạn không định tác động.
 
 
 ### `[[Get]]`
 
-There's a subtle, but important, detail about how property accesses are performed.
+Có một chi tiết tinh tế, nhưng quan trọng, về cách các truy cập thuộc tính được thực hiện.
 
-Consider:
+Xét ví dụ:
 
 ```js
 var myObject = {
@@ -575,13 +575,13 @@ var myObject = {
 myObject.a; // 2
 ```
 
-The `myObject.a` is a property access, but it doesn't *just* look in `myObject` for a property of the name `a`, as it might seem.
+`myObject.a` là một truy cập thuộc tính, nhưng nó không *chỉ* tìm trong `myObject` một thuộc tính có tên `a`, như thoạt nhìn có vẻ vậy.
 
-According to the spec, the code above actually performs a `[[Get]]` operation (kinda like a function call: `[[Get]]()`) on the `myObject`. The default built-in `[[Get]]` operation for an object *first* inspects the object for a property of the requested name, and if it finds it, it will return the value accordingly.
+Theo đặc tả, đoạn mã trên thực ra thực hiện một thao tác `[[Get]]` (hơi giống một lời gọi hàm: `[[Get]]()`) trên `myObject`. Thao tác `[[Get]]` mặc định tích hợp sẵn cho một đối tượng *trước tiên* kiểm tra đối tượng để tìm một thuộc tính có tên được yêu cầu, và nếu tìm thấy, nó sẽ trả về giá trị tương ứng.
 
-However, the `[[Get]]` algorithm defines other important behavior if it does *not* find a property of the requested name. We will examine in Chapter 5 what happens *next* (traversal of the `[[Prototype]]` chain, if any).
+Tuy nhiên, thuật toán `[[Get]]` định nghĩa hành vi quan trọng khác nếu nó *không* tìm thấy thuộc tính có tên được yêu cầu. Chúng ta sẽ xem xét trong Chương 5 điều gì xảy ra *tiếp theo* (duyệt chuỗi `[[Prototype]]`, nếu có).
 
-But one important result of this `[[Get]]` operation is that if it cannot through any means come up with a value for the requested property, it instead returns the value `undefined`.
+Nhưng một kết quả quan trọng của thao tác `[[Get]]` này là nếu nó không bằng cách nào tìm ra được một giá trị cho thuộc tính được yêu cầu, thay vào đó nó trả về giá trị `undefined`.
 
 ```js
 var myObject = {
@@ -591,7 +591,7 @@ var myObject = {
 myObject.b; // undefined
 ```
 
-This behavior is different from when you reference *variables* by their identifier names. If you reference a variable that cannot be resolved within the applicable lexical scope look-up, the result is not `undefined` as it is for object properties, but instead a `ReferenceError` is thrown.
+Hành vi này khác với khi bạn tham chiếu *biến* bằng tên định danh của chúng. Nếu bạn tham chiếu một biến không thể phân giải được trong phạm vi từ vựng hiện hành, kết quả không phải là `undefined` như với thuộc tính đối tượng, mà thay vào đó một `ReferenceError` được ném ra.
 
 ```js
 var myObject = {
@@ -603,54 +603,54 @@ myObject.a; // undefined
 myObject.b; // undefined
 ```
 
-From a *value* perspective, there is no difference between these two references -- they both result in `undefined`. However, the `[[Get]]` operation underneath, though subtle at a glance, potentially performed a bit more "work" for the reference `myObject.b` than for the reference `myObject.a`.
+Từ góc độ *giá trị*, không có sự khác biệt giữa hai tham chiếu này -- cả hai đều cho ra `undefined`. Tuy nhiên, thao tác `[[Get]]` bên dưới, dù tinh vi khi nhìn thoáng qua, có khả năng đã thực hiện nhiều "công việc" hơn một chút cho tham chiếu `myObject.b` so với tham chiếu `myObject.a`.
 
-Inspecting only the value results, you cannot distinguish whether a property exists and holds the explicit value `undefined`, or whether the property does *not* exist and `undefined` was the default return value after `[[Get]]` failed to return something explicitly. However, we will see shortly how you *can* distinguish these two scenarios.
+Chỉ kiểm tra kết quả giá trị, bạn không thể phân biệt liệu một thuộc tính tồn tại và giữ giá trị `undefined` tường minh, hay thuộc tính *không* tồn tại và `undefined` là giá trị trả về mặc định sau khi `[[Get]]` không trả về được thứ gì tường minh. Tuy nhiên, chúng ta sẽ sớm thấy cách bạn *có thể* phân biệt hai kịch bản này.
 
 ### `[[Put]]`
 
-Since there's an internally defined `[[Get]]` operation for getting a value from a property, it should be obvious there's also a default `[[Put]]` operation.
+Vì có một thao tác `[[Get]]` được định nghĩa bên trong để lấy một giá trị từ một thuộc tính, hiển nhiên cũng có một thao tác `[[Put]]` mặc định.
 
-It may be tempting to think that an assignment to a property on an object would just invoke `[[Put]]` to set or create that property on the object in question. But the situation is more nuanced than that.
+Có thể bạn sẽ muốn nghĩ rằng một phép gán đến một thuộc tính trên một đối tượng sẽ chỉ gọi `[[Put]]` để đặt hay tạo thuộc tính đó trên đối tượng đang xét. Nhưng tình huống tinh tế hơn thế.
 
-When invoking `[[Put]]`, how it behaves differs based on a number of factors, including (most impactfully) whether the property is already present on the object or not.
+Khi gọi `[[Put]]`, cách nó hoạt động khác nhau dựa trên một số yếu tố, bao gồm (ảnh hưởng nhất) liệu thuộc tính đã hiện diện trên đối tượng hay chưa.
 
-If the property is present, the `[[Put]]` algorithm will roughly check:
+Nếu thuộc tính đã hiện diện, thuật toán `[[Put]]` sẽ đại khái kiểm tra:
 
-1. Is the property an accessor descriptor (see "Getters & Setters" section below)? **If so, call the setter, if any.**
-2. Is the property a data descriptor with `writable` of `false`? **If so, silently fail in `non-strict mode`, or throw `TypeError` in `strict mode`.**
-3. Otherwise, set the value to the existing property as normal.
+1. Thuộc tính có phải là hàm truy cập bộ mô tả (xem phần "Getter & Setter" bên dưới)? **Nếu vậy, gọi setter, nếu có.**
+2. Thuộc tính có phải là bộ mô tả dữ liệu với `writable` là `false`? **Nếu vậy, thất bại trong im lặng ở `non-strict mode`, hoặc ném `TypeError` ở `strict mode`.**
+3. Nếu không, đặt giá trị cho thuộc tính đã có như bình thường.
 
-If the property is not yet present on the object in question, the `[[Put]]` operation is even more nuanced and complex. We will revisit this scenario in Chapter 5 when we discuss `[[Prototype]]` to give it more clarity.
+Nếu thuộc tính chưa hiện diện trên đối tượng đang xét, thao tác `[[Put]]` còn tinh vi và phức tạp hơn. Chúng ta sẽ quay lại kịch bản này trong Chương 5 khi bàn về `[[Prototype]]` để làm nó rõ ràng hơn.
 
-### Getters & Setters
+### Getter & Setter
 
-The default `[[Put]]` and `[[Get]]` operations for objects completely control how values are set to existing or new properties, or retrieved from existing properties, respectively.
+Các thao tác `[[Put]]` và `[[Get]]` mặc định cho đối tượng hoàn toàn kiểm soát cách các giá trị được đặt vào các thuộc tính đã có hay thêm mới, hay được lấy ra từ các thuộc tính đã có tương ứng.
 
-**Note:** Using future/advanced capabilities of the language, it may be possible to override the default `[[Get]]` or `[[Put]]` operations for an entire object (not just per property). This is beyond the scope of our discussion in this book, but will be covered later in the "You Don't Know JS" series.
+**Lưu ý:** Dùng các khả năng tương lai/tân tiến của ngôn ngữ, có thể ghi đè các thao tác `[[Get]]` hay `[[Put]]` mặc định cho toàn bộ một đối tượng (không chỉ từng thuộc tính). Điều này nằm ngoài phạm vi thảo luận của chúng ta trong cuốn sách này, nhưng sẽ được bàn sau trong loạt sách "Bạn Không Hiểu JS".
 
-ES5 introduced a way to override part of these default operations, not on an object level but a per-property level, through the use of getters and setters. Getters are properties which actually call a hidden function to retrieve a value. Setters are properties which actually call a hidden function to set a value.
+ES5 giới thiệu một cách để ghi đè một phần các thao tác mặc định này, không phải ở cấp đối tượng mà ở cấp từng thuộc tính, thông qua việc dùng getter và setter. Getter thực ra là các thuộc tính gọi một hàm ẩn để lấy về một giá trị. Setter thực ra là các thuộc tính gọi một hàm ẩn để đặt một giá trị.
 
-When you define a property to have either a getter or a setter or both, its definition becomes an "accessor descriptor" (as opposed to a "data descriptor"). For accessor-descriptors, the `value` and `writable` characteristics of the descriptor are moot and ignored, and instead JS considers the `set` and `get` characteristics of the property (as well as `configurable` and `enumerable`).
+Khi bạn định nghĩa một thuộc tính có hoặc getter hoặc setter hoặc cả hai, định nghĩa của nó trở thành một "hàm truy cập bộ mô tả" (trái với một "bộ mô tả dữ liệu"). Đối với hàm truy cập-bộ mô tả, các đặc tính `value` và `writable` của bộ mô tả là vô nghĩa và bị bỏ qua, và thay vào đó JS xét các đặc tính `set` và `get` của thuộc tính (cũng như `configurable` và `enumerable`).
 
-Consider:
+Xét ví dụ:
 
 ```js
 var myObject = {
-	// define a getter for `a`
+	// định nghĩa một getter cho `a`
 	get a() {
 		return 2;
 	}
 };
 
 Object.defineProperty(
-	myObject,	// target
-	"b",		// property name
-	{			// descriptor
-		// define a getter for `b`
+	myObject,	// đích
+	"b",		// tên thuộc tính
+	{			// bộ mô tả
+		// định nghĩa một getter cho `b`
 		get: function(){ return this.a * 2 },
 
-		// make sure `b` shows up as an object property
+		// đảm bảo `b` xuất hiện như một thuộc tính đối tượng
 		enumerable: true
 	}
 );
@@ -660,11 +660,11 @@ myObject.a; // 2
 myObject.b; // 4
 ```
 
-Either through object-literal syntax with `get a() { .. }` or through explicit definition with `defineProperty(..)`, in both cases we created a property on the object that actually doesn't hold a value, but whose access automatically results in a hidden function call to the getter function, with whatever value it returns being the result of the property access.
+Dù qua cú pháp đối tượng-nguyên bản với `get a() { .. }` hay qua định nghĩa tường minh với `defineProperty(..)`, trong cả hai trường hợp chúng ta đã tạo ra một thuộc tính trên đối tượng thực ra không giữ một giá trị nào, mà việc truy cập nó tự động dẫn đến một lời gọi hàm ẩn đến hàm getter, với bất cứ giá trị nào nó trả về sẽ là kết quả của truy cập thuộc tính.
 
 ```js
 var myObject = {
-	// define a getter for `a`
+	// định nghĩa một getter cho `a`
 	get a() {
 		return 2;
 	}
@@ -675,18 +675,18 @@ myObject.a = 3;
 myObject.a; // 2
 ```
 
-Since we only defined a getter for `a`, if we try to set the value of `a` later, the set operation won't throw an error but will just silently throw the assignment away. Even if there was a valid setter, our custom getter is hard-coded to return only `2`, so the set operation would be moot.
+Vì chúng ta chỉ định nghĩa một getter cho `a`, nếu chúng ta cố đặt giá trị của `a` sau đó, thao tác đặt sẽ không ném lỗi mà chỉ lặng lẽ vứt bỏ phép gán. Ngay cả khi có một setter hợp lệ, getter tùy chỉnh của chúng ta được mã hóa cứng để chỉ trả về `2`, vì vậy thao tác đặt sẽ là vô nghĩa.
 
-To make this scenario more sensible, properties should also be defined with setters, which override the default `[[Put]]` operation (aka, assignment), per-property, just as you'd expect. You will almost certainly want to always declare both getter and setter (having only one or the other often leads to unexpected/surprising behavior):
+Để làm cho kịch bản này hợp lý hơn, các thuộc tính cũng nên được định nghĩa với setter, vốn ghi đè thao tác `[[Put]]` mặc định (hay còn gọi là phép gán), theo từng thuộc tính, đúng như bạn mong đợi. Bạn gần như chắc chắn sẽ luôn muốn khai báo cả getter và setter (chỉ có một trong hai thường dẫn đến hành vi bất ngờ/đáng ngạc nhiên):
 
 ```js
 var myObject = {
-	// define a getter for `a`
+	// định nghĩa một getter cho `a`
 	get a() {
 		return this._a_;
 	},
 
-	// define a setter for `a`
+	// định nghĩa một setter cho `a`
 	set a(val) {
 		this._a_ = val * 2;
 	}
@@ -697,13 +697,13 @@ myObject.a = 2;
 myObject.a; // 4
 ```
 
-**Note:** In this example, we actually store the specified value `2` of the assignment (`[[Put]]` operation) into another variable `_a_`. The `_a_` name is purely by convention for this example and implies nothing special about its behavior -- it's a normal property like any other.
+**Lưu ý:** Trong ví dụ này, chúng ta thực ra lưu giá trị được chỉ định `2` của phép gán (thao tác `[[Put]]`) vào một biến`_a_` khác. Tên `_a_` hoàn toàn chỉ là quy ước cho ví dụ này và không ngụ ý gì đặc biệt về hành vi của nó -- nó là một thuộc tính bình thường như bất kỳ thuộc tính nào khác.
 
-### Existence
+### Sự tồn tại
 
-We showed earlier that a property access like `myObject.a` may result in an `undefined` value if either the explicit `undefined` is stored there or the `a` property doesn't exist at all. So, if the value is the same in both cases, how else do we distinguish them?
+Chúng ta đã trình bày trước đó rằng một truy cập thuộc tính như `myObject.a` có thể cho ra giá trị `undefined` nếu `undefined` tường minh được lưu ở đó hoặc thuộc tính `a` hoàn toàn không tồn tại. Vậy, nếu giá trị giống nhau trong cả hai trường hợp, làm sao chúng ta phân biệt chúng?
 
-We can ask an object if it has a certain property *without* asking to get that property's value:
+Chúng ta có thể hỏi một đối tượng liệu nó có một thuộc tính nhất định hay không *mà không cần* hỏi để lấy giá trị của thuộc tính đó:
 
 ```js
 var myObject = {
@@ -717,17 +717,17 @@ myObject.hasOwnProperty( "a" );	// true
 myObject.hasOwnProperty( "b" );	// false
 ```
 
-The `in` operator will check to see if the property is *in* the object, or if it exists at any higher level of the `[[Prototype]]` chain object traversal (see Chapter 5). By contrast, `hasOwnProperty(..)` checks to see if *only* `myObject` has the property or not, and will *not* consult the `[[Prototype]]` chain. We'll come back to the important differences between these two operations in Chapter 5 when we explore `[[Prototype]]`s in detail.
+Toán tử `in` sẽ kiểm tra xem liệu thuộc tính có *trong* đối tượng, hay nó tồn tại ở bất kỳ cấp cao hơn nào của quá trình duyệt đối tượng qua chuỗi `[[Prototype]]` (xem Chương 5) hay không. Ngược lại, `hasOwnProperty(..)` kiểm tra xem liệu *chỉ* `myObject` có thuộc tính đó hay không, và sẽ *không* tham vấn chuỗi `[[Prototype]]`. Chúng ta sẽ quay lại những khác biệt quan trọng giữa hai thao tác này trong Chương 5 khi khám phá `[[Prototype]]` một cách chi tiết.
 
-`hasOwnProperty(..)` is accessible for all normal objects via delegation to `Object.prototype` (see Chapter 5). But it's possible to create an object that does not link to `Object.prototype` (via `Object.create(null)` -- see Chapter 5). In this case, a method call like `myObject.hasOwnProperty(..)` would fail.
+`hasOwnProperty(..)` có thể truy cập được cho mọi đối tượng bình thường thông qua ủy quyền đến `Object.prototype` (xem Chương 5). Nhưng có thể tạo ra một đối tượng không liên kết đến `Object.prototype` (qua `Object.create(null)` -- xem Chương 5). Trong trường hợp này, một lời gọi phương thức như `myObject.hasOwnProperty(..)` sẽ thất bại.
 
-In that scenario, a more robust way of performing such a check is `Object.prototype.hasOwnProperty.call(myObject,"a")`, which borrows the base `hasOwnProperty(..)` method and uses *explicit `this` binding* (see Chapter 2) to apply it against our `myObject`.
+Trong kịch bản đó, một cách mạnh mẽ hơn để thực hiện kiểm tra như vậy là `Object.prototype.hasOwnProperty.call(myObject,"a")`, vốn mượn phương thức `hasOwnProperty(..)` ở lớp cơ sở và dùng *ràng buộc `this` tường minh* (xem Chương 2) để áp dụng nó lên `myObject` của chúng ta.
 
-**Note:** The `in` operator has the appearance that it will check for the existence of a *value* inside a container, but it actually checks for the existence of a property name. This difference is important to note with respect to arrays, as the temptation to try a check like `4 in [2, 4, 6]` is strong, but this will not behave as expected.
+**Lưu ý:** Toán tử `in` mang dáng vẻ rằng nó sẽ kiểm tra sự tồn tại của một *giá trị* bên trong một vật chứa, nhưng thực ra nó kiểm tra sự tồn tại của một tên thuộc tính. Sự khác biệt này rất quan trọng cần lưu ý đối với mảng, vì sự cám dỗ thử một kiểm tra như `4 in [2, 4, 6]` là rất lớn, nhưng điều này sẽ không hoạt động như mong đợi.
 
-#### Enumeration
+#### Sự liệt kê
 
-Previously, we explained briefly the idea of "enumerability" when we looked at the `enumerable` property descriptor characteristic. Let's revisit that and examine it in more close detail.
+Trước đó, chúng ta đã giải thích ngắn gọn ý tưởng về "tính liệt kê" khi xem xét đặc tính bộ mô tả thuộc tính `enumerable`. Hãy quay lại và xem xét nó chi tiết hơn một chút.
 
 ```js
 var myObject = { };
@@ -735,14 +735,14 @@ var myObject = { };
 Object.defineProperty(
 	myObject,
 	"a",
-	// make `a` enumerable, as normal
+	// làm cho `a` liệt kê được, như bình thường
 	{ enumerable: true, value: 2 }
 );
 
 Object.defineProperty(
 	myObject,
 	"b",
-	// make `b` NON-enumerable
+	// làm cho `b` KHÔNG liệt kê được
 	{ enumerable: false, value: 3 }
 );
 
@@ -758,11 +758,11 @@ for (var k in myObject) {
 // "a" 2
 ```
 
-You'll notice that `myObject.b` in fact **exists** and has an accessible value, but it doesn't show up in a `for..in` loop (though, surprisingly, it **is** revealed by the `in` operator existence check). That's because "enumerable" basically means "will be included if the object's properties are iterated through".
+Bạn sẽ để ý rằng `myObject.b` trên thực tế **tồn tại** và có một giá trị có thể truy cập được, nhưng nó không xuất hiện trong vòng lặp `for..in` (dù, đáng ngạc nhiên, nó **vẫn** được tiết lộ bởi kiểm tra tồn tại của toán tử `in`). Đó là vì "liệt kê được" về cơ bản nghĩa là "sẽ được bao gồm nếu các thuộc tính của đối tượng được duyệt qua".
 
-**Note:** `for..in` loops applied to arrays can give somewhat unexpected results, in that the enumeration of an array will include not only all the numeric indices, but also any enumerable properties. It's a good idea to use `for..in` loops *only* on objects, and traditional `for` loops with numeric index iteration for the values stored in arrays.
+**Lưu ý:** Vòng lặp `for..in` áp dụng cho mảng có thể cho kết quả hơi bất ngờ ở chỗ phép liệt kê của một mảng sẽ bao gồm không chỉ mọi chỉ số số, mà còn bất kỳ thuộc tính liệt kê được nào. Tốt nhất là *chỉ* dùng vòng lặp `for..in` trên đối tượng và dùng vòng lặp `for` truyền thống với lặp chỉ số số cho các giá trị lưu trong mảng.
 
-Another way that enumerable and non-enumerable properties can be distinguished:
+Một cách khác để phân biệt thuộc tính liệt kê được và không liệt kê được:
 
 ```js
 var myObject = { };
@@ -770,14 +770,14 @@ var myObject = { };
 Object.defineProperty(
 	myObject,
 	"a",
-	// make `a` enumerable, as normal
+	// làm cho `a` liệt kê được, như bình thường
 	{ enumerable: true, value: 2 }
 );
 
 Object.defineProperty(
 	myObject,
 	"b",
-	// make `b` non-enumerable
+	// làm cho `b` không liệt kê được
 	{ enumerable: false, value: 3 }
 );
 
@@ -788,19 +788,19 @@ Object.keys( myObject ); // ["a"]
 Object.getOwnPropertyNames( myObject ); // ["a", "b"]
 ```
 
-`propertyIsEnumerable(..)` tests whether the given property name exists *directly* on the object and is also `enumerable:true`.
+`propertyIsEnumerable(..)` kiểm tra liệu tên thuộc tính cho trước có tồn tại *trực tiếp* trên đối tượng và cũng là `enumerable:true` hay không.
 
-`Object.keys(..)` returns an array of all enumerable properties, whereas `Object.getOwnPropertyNames(..)` returns an array of *all* properties, enumerable or not.
+`Object.keys(..)` trả về một mảng gồm mọi thuộc tính liệt kê được, trong khi `Object.getOwnPropertyNames(..)` trả về một mảng gồm *mọi* thuộc tính dù liệt kê được hay không.
 
-Whereas `in` vs. `hasOwnProperty(..)` differ in whether they consult the `[[Prototype]]` chain or not, `Object.keys(..)` and `Object.getOwnPropertyNames(..)` both inspect *only* the direct object specified.
+Trong khi `in` so với `hasOwnProperty(..)` khác nhau ở việc chúng có tham vấn chuỗi `[[Prototype]]` hay không, `Object.keys(..)` và `Object.getOwnPropertyNames(..)` đều chỉ kiểm tra đối tượng trực tiếp được chỉ định.
 
-There's (currently) no built-in way to get a list of **all properties** which is equivalent to what the `in` operator test would consult (traversing all properties on the entire `[[Prototype]]` chain, as explained in Chapter 5). You could approximate such a utility by recursively traversing the `[[Prototype]]` chain of an object, and for each level, capturing the list from `Object.keys(..)` -- only enumerable properties.
+(Hiện tại) không có cách tích hợp sẵn nào để lấy danh sách **mọi thuộc tính** tương đương với những gì phép kiểm tra của toán tử `in` sẽ tham vấn (duyệt mọi thuộc tính trên toàn bộ chuỗi `[[Prototype]]`, như giải thích trong Chương 5). Bạn có thể gần như đạt được một tiện ích như vậy bằng cách duyệt đệ quy chuỗi `[[Prototype]]` của một đối tượng, và với mỗi cấp, thu lấy danh sách từ `Object.keys(..)` -- chỉ các thuộc tính liệt kê được.
 
-## Iteration
+## Lặp
 
-The `for..in` loop iterates over the list of enumerable properties on an object (including its `[[Prototype]]` chain). But what if you instead want to iterate over the values?
+Vòng lặp `for..in` lặp qua danh sách các thuộc tính liệt kê được trên một đối tượng (bao gồm cả chuỗi `[[Prototype]]` của nó). Nhưng nếu bạn muốn lặp qua các giá trị thì sao?
 
-With numerically-indexed arrays, iterating over the values is typically done with a standard `for` loop, like:
+Với mảng được đánh chỉ số bằng số, việc lặp qua các giá trị thường được làm với vòng lặp `for` tiêu chuẩn, như:
 
 ```js
 var myArray = [1, 2, 3];
@@ -811,19 +811,19 @@ for (var i = 0; i < myArray.length; i++) {
 // 1 2 3
 ```
 
-This isn't iterating over the values, though, but iterating over the indices, where you then use the index to reference the value, as `myArray[i]`.
+Điều này thực ra không phải đang lặp qua các giá trị, mà đang lặp qua các chỉ số, nơi sau đó bạn dùng chỉ số để tham chiếu đến giá trị, như `myArray[i]`.
 
-ES5 also added several iteration helpers for arrays, including `forEach(..)`, `every(..)`, and `some(..)`. Each of these helpers accepts a function callback to apply to each element in the array, differing only in how they respectively respond to a return value from the callback.
+ES5 cũng bổ sung một số hàm trợ giúp lặp cho mảng, bao gồm `forEach(..)`, `every(..)`, và `some(..)`. Mỗi hàm trợ giúp này nhận một hàm gọi lại để áp dụng cho mỗi phần tử trong mảng, chỉ khác nhau ở cách chúng lần lượt phản ứng với giá trị trả về từ hàm gọi lại.
 
-`forEach(..)` will iterate over all values in the array, and ignores any callback return values. `every(..)` keeps going until the end *or* the callback returns a `false` (or "falsy") value, whereas `some(..)` keeps going until the end *or* the callback returns a `true` (or "truthy") value.
+`forEach(..)` sẽ lặp qua mọi giá trị trong mảng, và bỏ qua bất kỳ giá trị trả về nào của hàm gọi lại. `every(..)` tiếp tục cho đến hết *hoặc* hàm gọi lại trả về một giá trị `false` (hay "coi như sai"), trong khi `some(..)` tiếp tục cho đến hết *hoặc* hàm gọi lại trả về một giá trị `true` (hay "coi như đúng").
 
-These special return values inside `every(..)` and `some(..)` act somewhat like a `break` statement inside a normal `for` loop, in that they stop the iteration early before it reaches the end.
+Các giá trị trả về đặc biệt bên trong `every(..)` và `some(..)` hoạt động hơi giống câu lệnh `break` bên trong vòng lặp `for` bình thường ở chỗ chúng dừng việc lặp sớm trước khi đến cuối.
 
-If you iterate on an object with a `for..in` loop, you're also only getting at the values indirectly, because it's actually iterating only over the enumerable properties of the object, leaving you to access the properties manually to get the values.
+Nếu bạn lặp trên một đối tượng với vòng lặp `for..in`, bạn cũng chỉ đang chạm đến các giá trị một cách gián tiếp, vì thực ra nó chỉ đang lặp trên các thuộc tính liệt kê được của đối tượng, để bạn tự truy cập các thuộc tính để lấy giá trị.
 
-**Note:** As contrasted with iterating over an array's indices in a numerically ordered way (`for` loop or other iterators), the order of iteration over an object's properties is **not guaranteed** and may vary between different JS engines. **Do not rely** on any observed ordering for anything that requires consistency among environments, as any observed agreement is unreliable.
+**Lưu ý:** Trái với việc lặp qua các chỉ số của một mảng theo cách có thứ tự số (vòng lặp `for` hay các phép lặp khác), thứ tự lặp qua các thuộc tính của một đối tượng **không được đảm bảo** và có thể khác nhau giữa các bộ máy JS khác nhau. **Đừng dựa vào** bất kỳ thứ tự quan sát được nào cho bất cứ thứ gì đòi hỏi tính nhất quán giữa các môi trường, vì bất kỳ sự trùng hợp nào quan sát được đều không đáng tin cậy.
 
-But what if you want to iterate over the values directly instead of the array indices (or object properties)? Helpfully, ES6 adds a `for..of` loop syntax for iterating over arrays (and objects, if the object defines its own custom iterator):
+Nhưng nếu bạn muốn lặp trực tiếp qua các giá trị thay vì các chỉ số mảng (hay thuộc tính đối tượng) thì sao? Thật hữu ích, ES6 bổ sung cú pháp vòng lặp `for..of` để lặp qua mảng (và đối tượng, nếu đối tượng định nghĩa phép lặp tùy chỉnh của chính nó):
 
 ```js
 var myArray = [ 1, 2, 3 ];
@@ -836,9 +836,9 @@ for (var v of myArray) {
 // 3
 ```
 
-The `for..of` loop asks for an iterator object (from a default internal function known as `@@iterator` in spec-speak) of the *thing* to be iterated, and the loop then iterates over the successive return values from calling that iterator object's `next()` method, once for each loop iteration.
+Vòng lặp `for..of` yêu cầu một đối tượng lặp (từ một hàm nội tại mặc định được gọi là `@@iterator` theo ngôn ngữ đặc tả) của *thứ* được lặp, và vòng lặp sau đó lặp qua các giá trị trả về liên tiếp từ việc gọi phương thức `next()` của đối tượng lặp đó, một lần cho mỗi lần lặp.
 
-Arrays have a built-in `@@iterator`, so `for..of` works easily on them, as shown. But let's manually iterate the array, using the built-in `@@iterator`, to see how it works:
+Mảng có `@@iterator` tích hợp sẵn, vì vậy `for..of` hoạt động dễ dàng trên chúng, như đã trình bày ở trên. Nhưng hãy lặp mảng một cách thủ công, dùng `@@iterator` tích hợp sẵn, để xem nó hoạt động thế nào:
 
 ```js
 var myArray = [ 1, 2, 3 ];
@@ -850,15 +850,15 @@ it.next(); // { value:3, done:false }
 it.next(); // { done:true }
 ```
 
-**Note:** We get at the `@@iterator` *internal property* of an object using an ES6 `Symbol`: `Symbol.iterator`. We briefly mentioned `Symbol` semantics earlier in the chapter (see "Computed Property Names"), so the same reasoning applies here. You'll always want to reference such special properties by `Symbol` name reference instead of by the special value it may hold. Also, despite the name's implications, `@@iterator` is **not the iterator object** itself, but a **function that returns** the iterator object -- a subtle but important detail!
+**Lưu ý:** Chúng ta chạm đến thuộc tính *nội tại* `@@iterator` của một đối tượng dùng một `Symbol` của ES6: `Symbol.iterator`. Chúng ta đã đề cập ngắn gọn ngữ nghĩa `Symbol` trước đó trong chương (xem "Tên thuộc tính được tính toán"), vì vậy cùng lý luận đó áp dụng ở đây. Bạn sẽ luôn muốn tham chiếu đến các thuộc tính đặc biệt như vậy bằng tham chiếu tên `Symbol` thay vì bằng giá trị đặc biệt mà nó có thể giữ. Ngoài ra, bất chấp hàm ý của cái tên, `@@iterator` **không phải chính đối tượng lặp**, mà là một **hàm trả về** đối tượng lặp -- một chi tiết tinh tế nhưng quan trọng!
 
-As the above snippet reveals, the return value from an iterator's `next()` call is an object of the form `{ value: .. , done: .. }`, where `value` is the current iteration value, and `done` is a `boolean` that indicates if there's more to iterate.
+Như đoạn mã trên cho thấy, giá trị trả về từ lời gọi `next()` của một đối tượng lặp là một đối tượng có dạng `{ value: .. , done: .. }`, nơi `value` là giá trị lặp hiện tại, và `done` là một `boolean` cho biết liệu còn gì để lặp hay không.
 
-Notice the value `3` was returned with a `done:false`, which seems strange at first glance. You have to call the `next()` a fourth time (which the `for..of` loop in the previous snippet automatically does) to get `done:true` and know you're truly done iterating. The reason for this quirk is beyond the scope of what we'll discuss here, but it comes from the semantics of ES6 generator functions.
+Lưu ý giá trị `3` được trả về với `done:false`, thoạt nhìn có vẻ lạ. Bạn phải gọi `next()` lần thứ tư (điều mà vòng lặp `for..of` trong đoạn mã trước tự động làm) để nhận được `done:true` và biết bạn thực sự đã lặp xong. Lý do cho điểm kỳ quặc này nằm ngoài phạm vi những gì chúng ta sẽ bàn ở đây, nhưng nó đến từ ngữ nghĩa của hàm generator trong ES6.
 
-While arrays do automatically iterate in `for..of` loops, regular objects **do not have a built-in `@@iterator`**. The reasons for this intentional omission are more complex than we will examine here, but in general it was better to not include some implementation that could prove troublesome for future types of objects.
+Trong khi mảng tự động lặp trong vòng lặp `for..of`, các đối tượng thông thường **không có `@@iterator` tích hợp sẵn**. Những lý do cho việc cố ý bỏ sót này phức tạp hơn những gì chúng ta sẽ xem xét ở đây, nhưng nhìn chung tốt hơn là không đưa vào triển khai nào đó có thể chứng tỏ rắc rối cho các kiểu đối tượng trong tương lai.
 
-It *is* possible to define your own default `@@iterator` for any object that you care to iterate over. For example:
+Hoàn toàn *có thể* định nghĩa `@@iterator` mặc định của riêng bạn cho bất kỳ đối tượng nào mà bạn muốn lặp qua. Ví dụ:
 
 ```js
 var myObject = {
@@ -885,13 +885,13 @@ Object.defineProperty( myObject, Symbol.iterator, {
 	}
 } );
 
-// iterate `myObject` manually
+// lặp `myObject` thủ công
 var it = myObject[Symbol.iterator]();
 it.next(); // { value:2, done:false }
 it.next(); // { value:3, done:false }
 it.next(); // { value:undefined, done:true }
 
-// iterate `myObject` with `for..of`
+// lặp `myObject` với `for..of`
 for (var v of myObject) {
 	console.log( v );
 }
@@ -899,15 +899,15 @@ for (var v of myObject) {
 // 3
 ```
 
-**Note:** We used `Object.defineProperty(..)` to define our custom `@@iterator` (mostly so we could make it non-enumerable), but using the `Symbol` as a *computed property name* (covered earlier in this chapter), we could have declared it directly, like `var myObject = { a:2, b:3, [Symbol.iterator]: function(){ /* .. */ } }`.
+**Lưu ý:** Chúng ta đã dùng `Object.defineProperty(..)` để định nghĩa `@@iterator` tùy chỉnh của mình (chủ yếu để có thể làm cho nó không-liệt kê được), nhưng dùng `Symbol` như một *tên thuộc tính được tính toán* (đã bàn trước đó trong chương này), chúng ta có thể đã khai báo nó trực tiếp, như `var myObject = { a:2, b:3, [Symbol.iterator]: function(){ /* .. */ } }`.
 
-Each time the `for..of` loop calls `next()` on `myObject`'s iterator object, the internal pointer will advance and return back the next value from the object's properties list (see a previous note about iteration ordering on object properties/values).
+Mỗi lần vòng lặp `for..of` gọi `next()` trên đối tượng lặp của `myObject`, con trỏ nội tại sẽ tiến lên và trả về giá trị tiếp theo từ danh sách thuộc tính của đối tượng (xem ghi chú trước đó về thứ tự lặp trên thuộc tính/giá trị đối tượng).
 
-The iteration we just demonstrated is a simple value-by-value iteration, but you can of course define arbitrarily complex iterations for your custom data structures, as you see fit. Custom iterators combined with ES6's `for..of` loop are a powerful new syntactic tool for manipulating user-defined objects.
+Phép lặp chúng ta vừa minh họa là một phép lặp từng giá trị đơn giản, nhưng tất nhiên bạn có thể định nghĩa các phép lặp phức tạp tùy ý cho các cấu trúc dữ liệu tùy chỉnh của mình theo ý muốn. Các đối tượng lặp tùy chỉnh kết hợp với vòng lặp `for..of` của ES6 là một công cụ cú pháp mới mạnh mẽ để thao tác các đối tượng do người dùng định nghĩa.
 
-For example, a list of `Pixel` objects (with `x` and `y` coordinate values) could decide to order its iteration based on the linear distance from the `(0,0)` origin, or filter out points that are "too far away", etc. As long as your iterator returns the expected `{ value: .. }` return values from `next()` calls, and a `{ done: true }` after the iteration is complete, ES6's `for..of` can iterate over it.
+Ví dụ, một danh sách các đối tượng `Pixel` (với các giá trị tọa độ `x` và `y`) có thể quyết định sắp xếp phép lặp của nó dựa trên khoảng cách tuyến tính từ gốc `(0,0)`, hay lọc ra các điểm "quá xa", v.v. Miễn là đối tượng lặp của bạn trả về các giá trị trả về `{ value: .. }` như mong đợi từ các lời gọi `next()`, và một `{ done: true }` sau khi phép lặp hoàn tất, `for..of` của ES6 có thể lặp qua nó.
 
-In fact, you can even generate "infinite" iterators which never "finish" and always return a new value (such as a random number, an incremented value, a unique identifier, etc), though you probably will not use such iterators with an unbounded `for..of` loop, as it would never end and would hang your program.
+Thực tế, bạn thậm chí có thể tạo ra các đối tượng lặp "vô hạn" không bao giờ "kết thúc" và luôn trả về một giá trị mới (như một số ngẫu nhiên, một giá trị tăng dần, một định danh duy nhất, v.v), dù bạn có lẽ sẽ không dùng các đối tượng lặp như vậy với một vòng lặp `for..of` không giới hạn, vì nó sẽ không bao giờ kết thúc và sẽ treo chương trình của bạn.
 
 ```js
 var randoms = {
@@ -924,23 +924,23 @@ var randoms_pool = [];
 for (var n of randoms) {
 	randoms_pool.push( n );
 
-	// don't proceed unbounded!
+	// đừng tiến hành không giới hạn!
 	if (randoms_pool.length === 100) break;
 }
 ```
 
-This iterator will generate random numbers "forever", so we're careful to only pull out 100 values so our program doesn't hang.
+Đối tượng lặp này sẽ tạo ra các số ngẫu nhiên "mãi mãi", vì vậy chúng ta cẩn thận chỉ lấy ra 100 giá trị để chương trình của mình không bị treo.
 
-## Review (TL;DR)
+## Tổng kết
 
-Objects in JS have both a literal form (such as `var a = { .. }`) and a constructed form (such as `var a = new Array(..)`). The literal form is almost always preferred, but the constructed form offers, in some cases, more creation options.
+Đối tượng trong JS có cả dạng nguyên bản (như `var a = { .. }`) và dạng khởi tạo (như `var a = new Array(..)`). Dạng nguyên bản gần như luôn được ưa chuộng, nhưng dạng khởi tạo trong một số trường hợp mang lại nhiều tùy chọn tạo hơn.
 
-Many people mistakenly claim "everything in JavaScript is an object", but this is incorrect. Objects are one of the 6 (or 7, depending on your perspective) primitive types. Objects have sub-types, including `function`, and also can be behavior-specialized, like `[object Array]` as the internal label representing the array object sub-type.
+Nhiều người lầm tưởng "mọi thứ trong JavaScript đều là đối tượng", nhưng điều này không đúng. Đối tượng là một trong 6 (hay 7, tùy góc nhìn của bạn) kiểu nguyên thuỷ. Đối tượng có các kiểu con, bao gồm `function`, và cũng có thể được chuyên biệt hóa hành vi, như `[object Array]` là nhãn nội tại đại diện cho kiểu con đối tượng mảng.
 
-Objects are collections of key/value pairs. The values can be accessed as properties, via `.propName` or `["propName"]` syntax. Whenever a property is accessed, the engine actually invokes the internal default `[[Get]]` operation (and `[[Put]]` for setting values), which not only looks for the property directly on the object, but which will traverse the `[[Prototype]]` chain (see Chapter 5) if not found.
+Đối tượng là các tập hợp của các cặp khoá/giá trị. Các giá trị có thể được truy cập như thuộc tính, qua cú pháp `.propName` hay `["propName"]`. Bất cứ khi nào một thuộc tính được truy cập, bộ máy thực ra gọi thao tác `[[Get]]` mặc định nội tại (và `[[Put]]` để đặt giá trị), vốn không chỉ tìm thuộc tính trực tiếp trên đối tượng, mà sẽ duyệt chuỗi `[[Prototype]]` (xem Chương 5) nếu không tìm thấy.
 
-Properties have certain characteristics that can be controlled through property descriptors, such as `writable` and `configurable`. In addition, objects can have their mutability (and that of their properties) controlled to various levels of immutability using `Object.preventExtensions(..)`, `Object.seal(..)`, and `Object.freeze(..)`.
+Thuộc tính có một số đặc tính nhất định có thể được kiểm soát thông qua các bộ mô tả thuộc tính, như `writable` và `configurable`. Ngoài ra, đối tượng có thể có tính thay đổi được của chúng (và của các thuộc tính của chúng) được kiểm soát ở nhiều mức độ bất biến khác nhau dùng `Object.preventExtensions(..)`, `Object.seal(..)`, và `Object.freeze(..)`.
 
-Properties don't have to contain values -- they can be "accessor properties" as well, with getters/setters. They can also be either *enumerable* or not, which controls if they show up in `for..in` loop iterations, for instance.
+Thuộc tính không nhất thiết phải chứa giá trị -- chúng cũng có thể là "thuộc tính truy cập", với getter/setter. Chúng cũng có thể *liệt kê được* hoặc không, điều này kiểm soát liệu chúng có xuất hiện trong các lần lặp của vòng lặp `for..in` chẳng hạn.
 
-You can also iterate over **the values** in data structures (arrays, objects, etc) using the ES6 `for..of` syntax, which looks for either a built-in or custom `@@iterator` object consisting of a `next()` method to advance through the data values one at a time.
+Bạn cũng có thể lặp qua **các giá trị** trong các cấu trúc dữ liệu (mảng, đối tượng, v.v) dùng cú pháp `for..of` của ES6, vốn tìm kiếm một `@@iterator` tích hợp sẵn hay tùy chỉnh gồm một phương thức `next()` để tiến qua các giá trị dữ liệu từng cái một.
